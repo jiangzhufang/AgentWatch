@@ -1,0 +1,63 @@
+{
+  "highProcesses": [
+    "svctrl",
+    "svctrl_xp",
+    "cpsc",
+    "cysc",
+    "remotecptip",
+    "360ScreenCapture",
+    "360ScreenTracing",
+    "TSecuDesktopReceiver"
+  ],
+  "agentProcesses": [
+    "wrdlv4",
+    "sdhelper2",
+    "360EDRSensor",
+    "360epp",
+    "360Tray",
+    "360qbus",
+    "ZhuDongFangYu",
+    "udisktoolui",
+    "360Safe",
+    "360sd",
+    "360rp"
+  ],
+  "managementEndpoints": [
+    { "address": "192.168.0.20", "port": 80 },
+    { "address": "192.168.0.20", "port": 8081 },
+    { "address": "192.168.0.81", "port": 8237 }
+  ],
+  "services": [
+    "360EDRSensor",
+    "360qbus",
+    "eppservice",
+    "ZhuDongFangYu",
+    "dsmainsrv"
+  ],
+  "drivers": [
+    "TsdEncrypt",
+    "TsdEncryptMF",
+    "TWfpFrame",
+    "TSecBxFlt",
+    "360AntiAttack",
+    "360AntiHacker",
+    "360AvFlt",
+    "360Box64",
+    "360CactusNet",
+    "360Camera",
+    "360dc64",
+    "360elam64",
+    "360FsFlt",
+    "360netmon",
+    "360rescon"
+  ],
+  "processIntervalMs": 1000,
+  "networkIntervalMs": 2000,
+  "serviceIntervalMs": 30000,
+  "heartbeatIntervalMs": 60000,
+  "notify": true,
+  "sound": true,
+  "minimizeToTray": true,
+  "autoStart": false,
+  "theme": "dark"
+}

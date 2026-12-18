@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        height: 100%;
+        background: transparent;
+        overflow: hidden;
+        font-family: 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+        user-select: none;
+        cursor: pointer;
+      }
+      body { padding: 16px; }
+      .card {
+        height: 100%;
+        display: flex;
+        gap: 13px;
+        padding: 14px 16px;
+        border-radius: 16px;
+        border: 1px solid rgba(251, 113, 133, 0.65);
+        background: linear-gradient(135deg, rgba(38, 16, 27, 0.97), rgba(14, 22, 40, 0.97));
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.42);
+        color: #f8fafc;
+        animation: slideIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      body[data-severity='medium'] .card {
+        border-color: rgba(251, 191, 36, 0.6);
+        background: linear-gradient(135deg, rgba(37, 28, 12, 0.97), rgba(14, 22, 40, 0.97));
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.42);
+      }
+      @keyframes slideIn {
+        from { opacity: 0; transform: translateX(28px) scale(0.97); }
+        to { opacity: 1; transform: translateX(0) scale(1); }
+      }
+      .icon {
+        width: 42px;
+        height: 42px;
+        flex: none;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        color: #fb7185;
+        background: rgba(251, 113, 133, 0.14);
+        border: 1px solid rgba(251, 113, 133, 0.28);
+      }
+      body[data-severity='medium'] .icon {
+        color: #fbbf24;
+        background: rgba(251, 191, 36, 0.12);
+        border-color: rgba(251, 191, 36, 0.26);
+      }
+      .content {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .topline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .brand {
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+        color: rgba(226, 232, 240, 0.55);
+      }
+      .badge {
+        font-size: 10px;
+        padding: 1px 7px;
+        border-radius: 999px;
+        color: #ffd7de;
+        background: rgba(251, 113, 133, 0.18);
+        border: 1px solid rgba(251, 113, 133, 0.35);
+      }
+      body[data-severity='medium'] .badge {
+        color: #ffe8b0;
+        background: rgba(251, 191, 36, 0.14);
+        border-color: rgba(251, 191, 36, 0.32);
+      }
+      .title {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.1px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .message {
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: #cbd5e1;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+      .footer {
+        margin-top: auto;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 10px;
+        color: rgba(148, 163, 184, 0.75);
+      }
+    </style>
+  </head>
+  <body data-severity="high">
+    <div class="card">
+      <div class="icon">
+        <svg id="icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+          <line x1="12" y1="9" x2="12" y2="13" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+      </div>
+      <div class="content">
+        <div class="topline">
+          <span class="brand">AGENTWATCH</span>
+          <span class="badge" id="badge">高风险</span>
+        </div>
+        <div class="title" id="title">AgentWatch 高风险提醒</div>
+        <div class="message" id="message"></div>
+        <div class="footer">
+          <span id="time"></span>
+          <span>点击关闭</span>
+        </div>
+      </div>
+    </div>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const severity = params.get('severity') === 'medium' ? 'medium' : 'high';
+      document.body.dataset.severity = severity;
+      document.getElementById('title').textContent = params.get('title') || 'AgentWatch 提醒';
+      document.getElementById('message').textContent = params.get('message') || '';
+      document.getElementById('badge').textContent = severity === 'high' ? '高风险' : '提醒';
+      document.getElementById('time').textContent = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+      if (severity === 'medium') {
+        document.getElementById('icon-svg').outerHTML =
+          '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+      }
+
+      document.addEventListener('click', () => window.close());
+    </script>
+  </body>
+</html>
