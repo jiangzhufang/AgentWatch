@@ -391,7 +391,9 @@ function createWindow(hidden) {
   if (process.env.VITE_DEV_SERVER_URL && !app.isPackaged) {
     win.loadURL(process.env.VITE_DEV_SERVER_URL);
   } else {
-    win.loadFile(path.join(APP_ROOT, 'dist', 'index.html'));
+    win.loadFile(path.join(app.getAppPath(), 'dist', 'index.html')).catch((e) => {
+      console.error('load window failed', e);
+    });
   }
 }
 
@@ -406,14 +408,14 @@ if (!app.requestSingleInstanceLock()) {
     engine = new MonitorEngine({ logFile: LOG_FILE, settings, loadHistory: true });
     wireEngine();
     registerIpc();
+    if (!process.argv.includes('--hidden')) createWindow(false);
+    createTray();
+    applyAutoStart(settings.autoStart);
     try {
       await engine.start();
     } catch (e) {
       engine.reportError('startup', e);
     }
-    if (!process.argv.includes('--hidden')) createWindow(false);
-    createTray();
-    applyAutoStart(settings.autoStart);
   });
 
   app.on('before-quit', () => {

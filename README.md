@@ -38,8 +38,8 @@
 
 ### 直接使用（推荐）
 从 [Releases](https://github.com/jiangzhufang/AgentWatch/releases) 下载：
-- `AgentWatch-Setup-1.0.1.exe`：NSIS 安装包，按用户安装，可选安装目录
-- `AgentWatch-Portable-1.0.1.exe`：便携版；`settings.json`、`logs/`、`runtime/` 保存在 exe 同目录
+- `AgentWatch-Setup-1.0.2.exe`：NSIS 安装包，按用户安装，可选安装目录
+- `AgentWatch-Portable-1.0.2.exe`：便携版；`settings.json`、`logs/`、`runtime/` 保存在 exe 同目录
 
 启动后窗口最小化/关闭会进入托盘继续监控；在“设置”里可开启“开机自动启动”。安装包未做代码签名，首次运行如出现 SmartScreen 提示，选择“仍要运行”即可。
 
@@ -107,5 +107,5 @@ legacy/          旧 PowerShell 脚本（本地归档，已在 .gitignore）
 
 ## 技术栈与版本
 - Electron 45.8.1 + React 19 + Vite 8 + koffi 3.5.1
-- 当前版本：**1.0.1**
+- 当前版本：**1.0.2**
 - 许可证：ISC（见 `package.json`）

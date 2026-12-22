@@ -125,7 +125,7 @@ export function createMockData() {
     snapshot,
     events,
     appInfo: {
-      version: '1.0.1',
+      version: '1.0.2',
       root: 'C:\\Users\\JZF\\AgentWatch',
       logFile: 'C:\\Users\\JZF\\AgentWatch\\logs\\events.jsonl',
       isPackaged: false
